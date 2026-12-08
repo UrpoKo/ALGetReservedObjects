@@ -2,7 +2,7 @@
   "name": "getreservedobjects",
   "displayName": "AL GetReservedObjects",
   "description": "Finds out all used object numbers from an AL project/workspace and writes them to a text file.",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "repository": {
     "url": "https://github.com/UrpoKo/ALGetReservedObjects"
   },
@@ -22,9 +22,6 @@
     "Dynamics NAV",
     "ERP"
   ],
-  "activationEvents": [
-    "onCommand:getreservedobjects.getReservedObjects"
-  ],
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
@@ -32,28 +29,42 @@
         "command": "getreservedobjects.getReservedObjects",
         "title": "AL GetReservedObjects"
       }
-    ]
+    ],
+    "configuration": {
+      "title": "AL GetReservedObjects",
+      "properties": {
+        "getreservedobjects.csvSeparator": {
+          "type": "string",
+          "enum": [
+            "semicolon",
+            "comma",
+            "tab"
+          ],
+          "enumDescriptions": [
+            "; - matches Excel in for example Finnish, Swedish and German regional settings",
+            ", - matches Excel in for example English (US/UK) regional settings",
+            "Tab character - works in any Excel and most other tools"
+          ],
+          "default": "semicolon",
+          "markdownDescription": "Separator between the columns of `ReservedObjects.csv`. Choose the one your Excel expects: it is the *List separator* in the Windows regional settings."
+        }
+      }
+    }
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
     "pretest": "npm run compile && npm run lint",
-    "lint": "eslint src --ext ts"
+    "lint": "eslint src"
   },
   "devDependencies": {
-    "@types/glob": "^9.0.0",
-    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
     "@types/vscode": "^1.103.0",
     "@typescript-eslint/eslint-plugin": "^8.40.0",
     "@typescript-eslint/parser": "^8.41.0",
     "eslint": "^9.34.0",
-    "fs": "^0.0.1-security",
-    "mocha": "^11.7.1",
     "typescript": "^5.9.2"
-  },
-  "peerDependencies": {
-    "@types/node": "24.x"
   },
   "npm dedupe": true
 }
